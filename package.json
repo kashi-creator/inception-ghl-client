@@ -1,0 +1,47 @@
+{
+  "name": "@inception-emails/ghl-client",
+  "version": "0.1.0",
+  "description": "Shared GoHighLevel client for the Inception Emails 3-app system (marketing, checkout, onboarding).",
+  "license": "MIT",
+  "author": "Loving Awareness LLC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kashi-creator/inception-ghl-client.git"
+  },
+  "homepage": "https://github.com/kashi-creator/inception-ghl-client#readme",
+  "bugs": {
+    "url": "https://github.com/kashi-creator/inception-ghl-client/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build && npm test",
+    "test": "npm run build && node --test --test-reporter=spec dist-test/test/*.test.js",
+    "test:integration": "npm run build && INTEGRATION=1 node --test --test-reporter=spec dist-test/test/integration.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "undici": "^6.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  }
+}
